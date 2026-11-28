@@ -1127,7 +1127,7 @@
             R.FORA_SEAB[t].forEach(k => {
               delete x[k];
             });
-            return x;
+            return R.soVaiSeab(t, x); /* 95: lista fechada, como no banco */
           });
       } /* 65 e 72: o SEAB/MDA sem observação, responsável, insumos e autor de lote e biofábrica (a lista é a do regras.js, a mesma do banco) */
       c._avisos = await this.avisosRelatos();
