@@ -1737,6 +1737,19 @@
     async diagnosticosListar() {
       return this._dgGestao() ? this._dg().respostas.map(x => Object.assign({}, x)) : [];
     },
+    async diagnosticoCriterios() {
+      if (!this._dgGestao()) return null;
+      const c = this._dg().criterios;
+      return c || { config: {}, definido_em: null, definido_por: null };
+    },
+    async diagnosticoCriteriosGravar(config) {
+      if (!R.diagPodeDefinirCriterios(eu)) throw falha('Só a coordenação define os critérios.');
+      const m = R.diagCriteriosValidar(config);
+      if (m) throw falha(m);
+      this._dg(o => {
+        o.criterios = { config, definido_em: new Date().toISOString(), definido_por: eu.nome };
+      });
+    },
     async diagnosticoResumo() {
       if (!this._dgGestao()) return null;
       const L = this._dg().respostas,
