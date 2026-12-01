@@ -1785,6 +1785,10 @@
         territorios: T
       };
     },
+    async diagnosticoPerfil() {
+      if (!eu || !R.diagPodeVerPerfil(eu)) return null;
+      return R.diagPerfilAgregado(this._dg().respostas);
+    },
     _dgUm(o, id) {
       const d = o.respostas.find(x => x.id === id);
       if (!d) throw falha('Esta resposta não existe mais.');
