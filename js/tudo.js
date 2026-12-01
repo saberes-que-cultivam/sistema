@@ -513,7 +513,7 @@ ${O.velho?me`<div class="banner rd-outros noprint" role="status"><span>O relató
           <p>As famílias respondem antes da seleção das ${us.VAGAS} unidades produtivas acompanhadas. Quem responde é candidato: não conta em meta.</p>
         </div>
         <div class="acts">
-          <button type="button" class="b" data-dgvoltar>Voltar às unidades produtivas</button>
+          <button type="button" class="b dg-voltar" data-dgvoltar>Voltar às unidades produtivas</button>
           ${!L&&me`<button type="button" class="b" data-dganalise>Ver a análise das respostas</button>`}
           ${!L&&me`<button type="button" class="b p" data-dgnovo>Preencher com a família</button>`}
         </div>
@@ -558,8 +558,14 @@ ${O.velho?me`<div class="banner rd-outros noprint" role="status"><span>O relató
                 </section>`}
               <p class="small dg-vazio">Ainda não há respostas. Elas aparecem aqui assim que a primeira família responder.</p>`:me`${he(function dgPainelCriterios(){const u=E.diagPodeDefinirCriterios(C),S=$s&&$s.config||{},A=S.regras||{},R=S.vagas||{},T=Object.keys(us.MUNICIPIOS_DE),nivel=u=>A[u]||"",j=dgCritTem($s),M=(bs&&bs.lista||[]).filter(u=>!u.anonimizado_em),N=T.map(u=>{const A=M.filter(S=>S.territorio===u);return{t:u,total:A.length,atendem:A.filter(u=>0===E.diagAvaliar(u.respostas,S).faltam.length).length,vagas:R[u]}});return String(me`<details class="panel dg-crit" ${xs.c?he("open"):""}>
       <summary>
-        <h3>Critérios da seleção</h3>
-        <span class="chip ${j?"ok":""}">${j?"✓ definidos":"não definidos"}</span>
+        <span class="dg-crit-tt">
+          <h3>Critérios da seleção</h3>
+          <span class="chip ${j?"ok":""}">${j?"✓ definidos":"não definidos"}</span>
+        </span>
+        <span class="dg-crit-abre" aria-hidden="true">
+          <span class="dg-ab-fechado">${j?"Editar critérios":"Definir critérios"}</span>
+          <span class="dg-ab-aberto">Fechar</span>
+        </span>
       </summary>
       <p class="small">
         <b>Obrigatório</b>: quem não atende fica depois. <b>A favor</b>: quem atende fica na frente. A decisão é das pessoas.
@@ -608,16 +614,20 @@ ${O.velho?me`<div class="banner rd-outros noprint" role="status"><span>O relató
                 <div class="dg-resp-cab">
                   <h3>Respostas</h3>
                   <div class="dg-filtros">
-                    <label for="dg_ft">Território</label>
-                    <select id="dg_ft" data-dgfiltro="t">
-                      <option value="">Todos</option>
-                      ${S.TERRITORIOS.map(u=>me`<option ${xs.t===u?he("selected"):""}>${u}</option>`)}
-                    </select>
-                    <label for="dg_fs">Situação</label>
-                    <select id="dg_fs" data-dgfiltro="s">
-                      <option value="">Todas</option>
-                      ${us.SITUACOES.map(u=>me`<option ${xs.s===u?he("selected"):""}>${u}</option>`)}
-                    </select>
+                    <div class="dg-f">
+                      <label for="dg_ft">Território</label>
+                      <select id="dg_ft" data-dgfiltro="t">
+                        <option value="">Todos</option>
+                        ${S.TERRITORIOS.map(u=>me`<option ${xs.t===u?he("selected"):""}>${u}</option>`)}
+                      </select>
+                    </div>
+                    <div class="dg-f">
+                      <label for="dg_fs">Situação</label>
+                      <select id="dg_fs" data-dgfiltro="s">
+                        <option value="">Todas</option>
+                        ${us.SITUACOES.map(u=>me`<option ${xs.s===u?he("selected"):""}>${u}</option>`)}
+                      </select>
+                    </div>
                   </div>
                 </div>
                 ${O.length>0?me`<div class="scroll" tabindex="0" role="region" aria-label="Lista das respostas">
