@@ -493,7 +493,7 @@ ${O.velho?me`<div class="banner rd-outros noprint" role="status"><span>O relató
       <td data-r="Interesse" class="dg-td-int">${dgInteresse((u.respostas||{}).interesse)}</td>
       ${M&&me`<td data-r="Critérios" class="dg-td-crit">${function dgCritCelula(u,S){const A=E.diagAvaliar(u.respostas,S);return A.faltam.length>0?me`<span class="chip warn" title="${A.faltam.map(dgCritNome).join("; ")}">! falta ${pl(A.faltam.length,"obrigatório","obrigatórios")}</span>
       <div class="small">${A.faltam.map(dgCritNome).join("; ")}</div>`:me`<span class="chip ok">✓ atende os obrigatórios</span>${A.favorTotal>0&&me`<div class="small">${A.atende.length} de ${A.favorTotal} a favor</div>`}`}(u,$s.config)}</td>`}
-      <td data-r="Situação">
+      <td data-r="Situação" class="dg-td-sit">
         <span class="chip ${_s[u.situacao]||""}">${"Selecionado"===u.situacao?"✓ ":"Indicado"===u.situacao?"! ":""}${u.situacao}</span>
         ${u.agricultor?me`<div class="small">unidade produtiva cadastrada</div>`:""}
       </td>
@@ -506,7 +506,7 @@ ${O.velho?me`<div class="banner rd-outros noprint" role="status"><span>O relató
       <span class="dg-pr-t">Culturas e criações</span>
       <span class="dg-et-l">${R.map(u=>me`<span class="dg-et ${/^Outro/.test(u)?"dg-et-o":""}">${u}</span>`)}</span>
     </div>`}`:"—"}(u)}</td>
-      <td class="w"><button type="button" class="b" data-dgver="${u.id}" aria-label="Abrir a resposta de ${u.nome||"família sem identificação"}">Abrir</button></td>
+      <td class="w dg-td-acao"><button type="button" class="b" data-dgver="${u.id}" aria-label="Abrir a resposta de ${u.nome||"família sem identificação"}">Abrir</button></td>
     </tr>`,L=0===u.length;return String(me`<div class="head">
         <div>
           <h2>Diagnóstico territorial e perfil produtivo</h2>
