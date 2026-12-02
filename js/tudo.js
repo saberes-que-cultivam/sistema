@@ -507,13 +507,13 @@ ${O.velho?me`<div class="banner rd-outros noprint" role="status"><span>O relató
       <span class="dg-et-l">${R.map(u=>me`<span class="dg-et ${/^Outro/.test(u)?"dg-et-o":""}">${u}</span>`)}</span>
     </div>`}`:"—"}(u)}</td>
       <td class="w dg-td-acao"><button type="button" class="b" data-dgver="${u.id}" aria-label="Abrir a resposta de ${u.nome||"família sem identificação"}">Abrir</button></td>
-    </tr>`,L=0===u.length;return String(me`<div class="head">
+    </tr>`,L=0===u.length;return String(me`<div class="dg-volta"><button type="button" class="b dg-voltar" data-dgvoltar>Voltar às unidades produtivas</button></div>
+      <div class="head dg-cab">
         <div>
           <h2>Diagnóstico territorial e perfil produtivo</h2>
           <p>As famílias respondem antes da seleção das ${us.VAGAS} unidades produtivas acompanhadas. Quem responde é candidato: não conta em meta.</p>
         </div>
         <div class="acts">
-          <button type="button" class="b dg-voltar" data-dgvoltar>Voltar às unidades produtivas</button>
           ${!L&&me`<button type="button" class="b" data-dganalise>Ver a análise das respostas</button>`}
           ${!L&&me`<button type="button" class="b p" data-dgnovo>Preencher com a família</button>`}
         </div>
