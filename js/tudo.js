@@ -593,8 +593,8 @@ ${O.velho?me`<div class="banner rd-outros noprint" role="status"><span>O relató
           ${T.map(S=>me`<label>${S}<input type="number" min="0" max="${us.VAGAS}" inputmode="numeric" data-dgvaga="${S}" value="${void 0===R[S]?"":R[S]}" ${u?"":he("disabled")} /></label>`)}
         </fieldset>
         <div class="acts">
-          ${u&&me`<button type="button" class="b p" data-dgcritsalvar>Salvar critérios</button>`}
           ${u&&me`<button type="button" class="b" data-dgcritsugestao>Usar os sugeridos</button>`}
+          ${u&&me`<button type="button" class="b p" data-dgcritsalvar>Salvar critérios</button>`}
         </div>
         ${!u&&me`<p class="small">Só a coordenação muda os critérios.</p>`}
         ${j&&M.length>0&&me`<div class="dg-crit-res">
