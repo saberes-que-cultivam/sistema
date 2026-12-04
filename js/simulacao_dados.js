@@ -453,7 +453,7 @@
         6,
         2
       ),
-      ev('Articulação', '2027-05-28', 'Apresentação dos resultados parciais ao SEAB/MDA', 'Google Meet', '', 9, 4),
+      ev('Articulação', '2027-05-28', 'Apresentação dos resultados parciais ao órgão SEAB/MDA', 'Google Meet', '', 9, 4),
       ev(
         'Participação em evento',
         '2026-11-18',

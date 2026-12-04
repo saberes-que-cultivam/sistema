@@ -1005,7 +1005,7 @@
           delete x.arquivo;
           delete x.arquivo_nome;
           return x;
-        }); // e a atividade como o SEAB/MDA
+        }); // e a atividade como o órgão SEAB/MDA
         c.agricultores = [...c.agricultores]
           .sort((a, b) => (String(a.criado_em || '') < String(b.criado_em || '') ? -1 : 1))
           .map((a, i) => ({
@@ -1089,7 +1089,7 @@
           delete x.acordo;
           return x;
         }); // como no banco (script 15)
-        /* como no banco (81): do que está por vir, o SEAB/MDA recebe só a atividade que a coordenação marcou com convite */
+        /* como no banco (81): do que está por vir, o órgão SEAB/MDA recebe só a atividade que a coordenação marcou com convite */
         {
           const hj = R.iso(new Date());
           c.eventos = c.eventos.filter(e => e.convidar || String(e.data || '') <= hj);
@@ -1129,7 +1129,7 @@
             });
             return R.soVaiSeab(t, x); /* 95: lista fechada, como no banco */
           });
-      } /* 65 e 72: o SEAB/MDA sem observação, responsável, insumos e autor de lote e biofábrica (a lista é a do regras.js, a mesma do banco) */
+      } /* 65 e 72: o órgão SEAB/MDA sem observação, responsável, insumos e autor de lote e biofábrica (a lista é a do regras.js, a mesma do banco) */
       c._avisos = await this.avisosRelatos();
       /* 62: na demonstração, avisos ligados de exemplo para a coordenação ver a coluna na lista de acessos */
       if (pf === 'Coordenação') {
