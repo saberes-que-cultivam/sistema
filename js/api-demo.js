@@ -1774,16 +1774,15 @@
       L.forEach(x => {
         T[x.territorio] = (T[x.territorio] || 0) + 1;
       });
-      /* como no banco: o total e o "muito interesse" somam só os territórios com 3 ou mais respostas */
-      const conta = L.filter(x => T[x.territorio] >= 3);
-      Object.keys(T).forEach(k => {
-        T[k] = pouco(T[k]);
-      });
-      return {
-        total: conta.length,
-        interesse: pouco(conta.filter(x => ['4', '5'].includes((x.respostas || {}).interesse)).length),
-        territorios: T
-      };
+      /* como no banco (98): a coordenação e o auxiliar recebem o real; os outros, só os territórios com 3 ou mais respostas */
+      const gestao = ['Coordenação', 'Auxiliar'].includes(eu.perfil),
+        conta = L.filter(x => gestao || T[x.territorio] >= 3),
+        interesse = conta.filter(x => ['4', '5'].includes((x.respostas || {}).interesse)).length;
+      if (!gestao)
+        Object.keys(T).forEach(k => {
+          T[k] = pouco(T[k]);
+        });
+      return { completo: gestao, total: conta.length, interesse: gestao ? interesse : pouco(interesse), territorios: T };
     },
     async diagnosticoPerfil() {
       if (!eu || !R.diagPodeVerPerfil(eu)) return null;
