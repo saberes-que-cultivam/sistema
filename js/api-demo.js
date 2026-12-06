@@ -1043,6 +1043,7 @@
         });
       }
       if (eu && eu.perfil === 'Acompanhamento') {
+        c.financeiroOrgao = R.resumoFinanceiroOrgao(c.despesas); /* 102: como o banco, só os totais */
         c.agricultores = R.paraOrgao(
           c.agricultores.map((a, i) => ({
             id: a.id,
