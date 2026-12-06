@@ -1671,6 +1671,8 @@
       this._dg(o => {
         const l = o.links.find(x => x.token === token);
         if (!l || !this._dgAberto(l)) return;
+        if (limpo.territorio !== l.territorio && limpo.territorio !== 'Outro')
+          throw falha(`Este link é do território ${l.territorio}. Se a propriedade fica em outro lugar, marque "Outro" no território.`);
         ok = true;
         if (this._dgGravar(o, dados.id || SQC.novoId(), limpo, 'link', l.id) !== false) l.respostas++;
       });
@@ -1755,7 +1757,8 @@
       const L = this._dg().respostas,
         n = s => L.filter(x => x.situacao === s).length;
       return {
-        recebidos: n('Recebido'),
+        recebidos: L.filter(x => x.situacao === 'Recebido' && x.territorio !== 'Outro').length,
+        fora: L.filter(x => x.situacao === 'Recebido' && x.territorio === 'Outro').length,
         indicados: n('Indicado'),
         selecionados: n('Selecionado'),
         nao_selecionados: n('Não selecionado'),
@@ -1776,13 +1779,19 @@
       });
       /* como no banco (98): a coordenação e o auxiliar recebem o real; os outros, só os territórios com 3 ou mais respostas */
       const gestao = ['Coordenação', 'Auxiliar'].includes(eu.perfil),
-        conta = L.filter(x => gestao || T[x.territorio] >= 3),
+        conta = L.filter(x => x.territorio !== 'Outro' && (gestao || T[x.territorio] >= 3)),
         interesse = conta.filter(x => ['4', '5'].includes((x.respostas || {}).interesse)).length;
       if (!gestao)
         Object.keys(T).forEach(k => {
           T[k] = pouco(T[k]);
         });
-      return { completo: gestao, total: conta.length, interesse: gestao ? interesse : pouco(interesse), territorios: T };
+      return {
+        completo: gestao,
+        total: conta.length,
+        fora: gestao ? L.filter(x => x.territorio === 'Outro').length : null,
+        interesse: gestao ? interesse : pouco(interesse),
+        territorios: T
+      };
     },
     async diagnosticoPerfil() {
       if (!eu || !R.diagPodeVerPerfil(eu)) return null;
