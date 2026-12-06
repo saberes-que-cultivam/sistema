@@ -1043,21 +1043,23 @@
         });
       }
       if (eu && eu.perfil === 'Acompanhamento') {
-        c.agricultores = c.agricultores.map((a, i) => ({
-          id: a.id,
-          nome: 'Unidade produtiva ' + String(i + 1).padStart(2, '0'),
-          municipio: a.municipio,
-          uf: a.uf,
-          territorio: a.territorio,
-          unidade: a.unidade,
-          area: a.area,
-          diag: a.diag,
-          quimico: a.quimico,
-          gasto0: a.gasto0,
-          kit: a.kit,
-          kitdata: a.kitdata,
-          ex: a.ex
-        }));
+        c.agricultores = R.paraOrgao(
+          c.agricultores.map((a, i) => ({
+            id: a.id,
+            nome: 'Unidade produtiva ' + String(i + 1).padStart(2, '0'),
+            municipio: a.municipio,
+            uf: a.uf,
+            territorio: a.territorio,
+            unidade: a.unidade,
+            area: a.area,
+            diag: a.diag,
+            quimico: a.quimico,
+            gasto0: a.gasto0,
+            kit: a.kit,
+            kitdata: a.kitdata,
+            ex: a.ex
+          }))
+        );
         c.visitas = c.visitas.map(v => ({
           id: v.id,
           data: v.data,
