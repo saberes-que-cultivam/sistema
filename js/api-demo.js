@@ -1043,7 +1043,13 @@
         });
       }
       if (eu && eu.perfil === 'Acompanhamento') {
-        c.financeiroOrgao = R.resumoFinanceiroOrgao(c.despesas); /* 102: como o banco, só os totais */
+        c.financeiroOrgao = R.resumoFinanceiroOrgao(c.despesas, -3); /* 102 e 103: como o banco, só os totais, ao milhar */
+        c.alcanceMunicipios = new Set(
+          c.distribuicoes
+            .map(d => c.agricultores.find(a => a.id === d.agricultor))
+            .filter(a => a && a.municipio)
+            .map(a => a.municipio + '/' + a.uf)
+        ).size; /* 103: como o banco, só o número (antes de agrupar os municípios pequenos) */
         c.agricultores = R.paraOrgao(
           c.agricultores.map((a, i) => ({
             id: a.id,
