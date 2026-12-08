@@ -1087,7 +1087,8 @@
           delete x.rubrica;
           return x;
         }); // como no banco (script 16): sem despesas; itens sem valor
-        c.eventos = c.eventos.map(e => {
+        c.distribuicoes = R.distribuicoesParaOrgao(c.distribuicoes); /* 105: sem quem registrou, área em faixa */
+        c.eventos = R.eventosParaOrgao(c.eventos).map(e => {
           const x = Object.assign({}, e);
           delete x.link;
           delete x.obs;
