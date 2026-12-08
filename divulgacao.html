@@ -97,7 +97,8 @@ a { color: var(--accent); }
 .lugares li { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; }
 .lugares b { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 11px; }
 .hero p.lead { font-size: 20px; color: var(--muted); max-width: 34em; }
-.hero .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.hero .acoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; max-width: 42rem; margin-top: 30px; }
+.acoes .btn { display: flex; align-items: center; justify-content: center; text-align: center; }
 .foto { position: relative; margin: 0; }
 .foto img { border-radius: 8px; box-shadow: 0 24px 56px -16px rgba(24, 36, 28, .28); display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; border: 1px solid var(--line); }
 .foto figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
@@ -107,7 +108,8 @@ a { color: var(--accent); }
 .numeros { background: var(--accent); color: var(--accent-ink); padding: 36px 0; }
 .numeros ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .numeros b { display: block; font-size: clamp(36px, 5vw, 56px); line-height: 1; }
-.numeros span { font-size: 15px; }
+.numeros li { text-align: center; }
+.numeros span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.35; }
 @media (max-width: 720px) { .numeros ul { grid-template-columns: repeat(2, 1fr); } }
 
 section.bloco { padding: 80px 0; }
@@ -143,18 +145,17 @@ section.bloco.fundo { background: var(--surface); border-block: 1px solid var(--
 .trilha li::before { content: counter(p); position: absolute; top: -17px; left: 0; width: 31px; height: 31px; background: var(--accent); color: var(--accent-ink); font-weight: 700; display: grid; place-items: center; }
 .trilha li b { display: block; font-size: 20px; margin: 10px 0 6px; }
 .trilha li span { color: var(--muted); font-size: 16px; }
-@media (max-width: 720px) { .trilha { grid-template-columns: 1fr; gap: 28px; } .trilha li { border-top: 0; border-left: 3px solid var(--line); padding: 0 0 0 24px; } .trilha li::before { top: 0; left: -17px; } }
+@media (max-width: 720px) { .trilha { grid-template-columns: 1fr; gap: 28px; margin-left: 18px; } .trilha li { border-top: 0; border-left: 3px solid var(--line); padding: 0 0 0 24px; } .trilha li::before { top: 0; left: -17px; } }
 
 .faixa-cta { padding: 88px 0; background: var(--soft); text-align: center; }
 .faixa-cta h2 { max-width: 16em; margin-inline: auto; font-size: clamp(30px, 5vw, 48px); }
-.faixa-cta .acoes { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.faixa-cta .acoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; width: 100%; max-width: 38rem; margin: 30px auto 0; }
 .faixa-cta p { color: var(--muted); margin-top: 18px; }
-footer { padding: 30px 0 88px; background: var(--rod-bg); color: var(--rod-2); font-size: 15px; }
-footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 18px 44px; align-items: center; }
-footer b { display: block; color: var(--rod-ink); font-size: 19px; }
-footer .fd { text-align: right; max-width: 44ch; font-size: 14px; display: grid; gap: 6px; justify-items: end; }
+footer { padding: 40px 0 96px; background: var(--rod-bg); color: var(--rod-2); font-size: 15px; text-align: center; }
+footer .wrap { display: grid; gap: 22px; justify-items: center; }
+footer b { display: block; color: var(--rod-ink); font-size: 20px; margin-bottom: 4px; }
+footer .fd { max-width: 46ch; font-size: 14px; line-height: 1.5; display: grid; gap: 6px; justify-items: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
 footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
-@media (max-width: 860px) { footer .wrap { grid-template-columns: 1fr; } footer .fd { text-align: left; justify-items: start; } }
 
 /* aparecer ao rolar */
 .js .rev { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--atraso, 0s); }
