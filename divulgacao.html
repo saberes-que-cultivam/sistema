@@ -151,11 +151,12 @@ section.bloco.fundo { background: var(--surface); border-block: 1px solid var(--
 .faixa-cta h2 { max-width: 16em; margin-inline: auto; font-size: clamp(30px, 5vw, 48px); }
 .faixa-cta .acoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; width: 100%; max-width: 38rem; margin: 30px auto 0; }
 .faixa-cta p { color: var(--muted); margin-top: 18px; }
-footer { padding: 40px 0 96px; background: var(--rod-bg); color: var(--rod-2); font-size: 15px; text-align: center; }
-footer .wrap { display: grid; gap: 22px; justify-items: center; }
+footer { padding: 44px 0 96px; background: var(--rod-bg); color: var(--rod-2); font-size: 15px; }
+footer .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: start; }
 footer b { display: block; color: var(--rod-ink); font-size: 20px; margin-bottom: 4px; }
-footer .fd { max-width: 46ch; font-size: 14px; line-height: 1.5; display: grid; gap: 6px; justify-items: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+footer .fd { font-size: 14px; line-height: 1.5; display: grid; gap: 6px; padding-left: 40px; border-left: 1px solid rgba(255, 255, 255, 0.18); }
 footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
+@media (max-width: 860px) { footer { text-align: center; } footer .wrap { grid-template-columns: 1fr; justify-items: center; } footer .fd { padding: 20px 0 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.18); justify-items: center; max-width: 46ch; } }
 
 /* aparecer ao rolar */
 .js .rev { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--atraso, 0s); }
@@ -422,7 +423,7 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
   [].forEach.call(document.querySelectorAll('[data-magnetico]'), function (b) {
     b.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
-      var r = b.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) * 0.22, dy = (e.clientY - (r.top + r.height / 2)) * 0.3;
+      var r = b.getBoundingClientRect(), dx = Math.max(-5, Math.min(5, (e.clientX - (r.left + r.width / 2)) * 0.06)), dy = Math.max(-4, Math.min(4, (e.clientY - (r.top + r.height / 2)) * 0.12)); /* curto, para um botão nunca passar por cima do vizinho */
       b.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
     });
     b.addEventListener('pointerleave', function () { b.style.transform = ''; });
