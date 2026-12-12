@@ -1121,7 +1121,8 @@
               .trim()
               .toLowerCase()
         ); /* 48: o bolsista lê só o próprio cadastro da equipe */
-      if (pf === 'Equipe') c.despesas = []; // como no banco (33): o bolsista não lê as despesas
+      if (pf === 'Equipe' || pf === 'Auxiliar')
+        c.despesas = []; /* como no banco: o bolsista (33) e o auxiliar (109) não leem as despesas */
       if (eu && eu.perfil !== 'Coordenação')
         c.membros = c.membros.map(m => {
           const x = Object.assign({}, m);
