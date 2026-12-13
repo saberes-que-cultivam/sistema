@@ -201,7 +201,9 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
 .hero.cena .celular { border-color: rgba(255, 255, 255, .14); background: #0a0f0c; outline: 1px solid rgba(127, 212, 156, .35); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .06); }
 .hero.cena .celular video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 24px; }
 .hero.cena .fq .acende { position: absolute; inset: 0; background: #0a0f0c; opacity: 0; animation: acende 1.8s .9s cubic-bezier(.3, .6, .2, 1) backwards; }
-.hero.cena .pausa { display: block; margin: 20px auto 0; }
+.hero.cena .pausa { display: block; margin: 6px 0 0; min-height: var(--alvo); padding: 0 0 0 18px; background: none; border: 0; color: var(--c-mut); font-size: 15px; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+.hero.cena .pausa:hover { background: none; color: var(--c-ink); box-shadow: none; }
+.hero.cena.parado .fq-in, .hero.cena.parado .fq::before, .hero.cena.parado .fq .acende { animation-play-state: paused; }
 @keyframes flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes respira { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
 @keyframes acende { from { opacity: .94; } 35% { opacity: .94; } to { opacity: 0; } }
@@ -226,23 +228,6 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
 .escuro { --c-bg: #0f1713; --c-ink: #e8efe9; --c-mut: #a9b8ae; --c-acc: #7fd49c; background: var(--c-bg); color: var(--c-ink); border: 0; }
 .escuro .eyebrow { color: var(--c-acc); }
 .escuro .sub, .escuro figcaption { color: var(--c-mut); }
-
-/* cenas: uma frase por vez em tela cheia, trocada ao rolar */
-.cenas { background: radial-gradient(90% 70% at calc(20% + var(--cp, 0) * 60%) 50%, color-mix(in srgb, var(--c-acc) 13%, var(--c-bg)), var(--c-bg) 70%); color: var(--c-ink); --c-bg: #0f1713; --c-ink: #e8efe9; --c-mut: #a9b8ae; --c-acc: #7fd49c; }
-.cenas .quadro { padding: 72px 0; }
-.cenas .frase { margin: 0; padding: 28px 0; font-size: clamp(34px, 7vw, 56px); line-height: 1.05; font-weight: 600; letter-spacing: -.03em; max-width: 14em; }
-.cenas .frase em { font-style: normal; color: var(--c-acc); }
-.cenas .frase i { display: block; font: 700 14px/1 system-ui, sans-serif; letter-spacing: .12em; color: var(--c-mut); margin-bottom: 14px; }
-.cenas .regua { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .cenas { height: 360svh; }
-  .js .cenas .quadro { position: sticky; top: 0; height: 100svh; padding: 0; display: grid; align-items: center; }
-  .js .cenas .frase { grid-area: 1 / 1; padding: 0; font-size: clamp(40px, 9vw, 112px); opacity: 0; transform: translateY(36px); filter: blur(8px); transition: opacity .6s ease, transform .6s ease, filter .6s ease; pointer-events: none; }
-  .js .cenas[data-cena="1"] .frase:nth-of-type(1), .js .cenas[data-cena="2"] .frase:nth-of-type(2), .js .cenas[data-cena="3"] .frase:nth-of-type(3), .js .cenas[data-cena="4"] .frase:nth-of-type(4) { opacity: 1; transform: none; filter: none; }
-  .js .cenas[data-cena="1"] .frase:nth-of-type(1) i, .js .cenas[data-cena="2"] .frase:nth-of-type(2) i { color: var(--c-acc); }
-  .js .cenas .regua { display: block; position: absolute; left: 0; right: 0; bottom: 36px; height: 3px; background: rgba(255, 255, 255, .16); }
-  .js .cenas .regua span { display: block; height: 100%; background: var(--c-acc); transform-origin: left; transform: scaleX(var(--cp, 0)); }
-}
 
 /* territórios: contorno dos municípios e fios de luz */
 .mapas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; align-items: center; }
@@ -285,8 +270,6 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
   .hero.cena .lugares b { background: none; color: #000; border: 2px solid #000; }
   .hero.cena .fq-in, .hero.cena .fq::before { animation: none; }
   .hero.cena .fq .acende, .hero.cena .sementes, .hero.cena::before, .hero.cena .pausa { display: none; }
-  .cenas { background: none; color: #000; }
-  .cenas .frase em { color: #000; }
   .hero.cena h1, .hero.cena h1 em, .hero.cena p.chamada, .hero.cena p.lead, .hero.cena .eyebrow { color: #000; }
   .js .hero.cena .ln > span { transform: none; animation: none; }
   .numeros { background: none; color: #000; border-block: 2px solid #000; }
@@ -337,8 +320,8 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
       </div>
       <figure class="foto rev" style="--atraso:.15s" data-tilt>
         <div class="fq"><div class="fq-in"><div class="celular"><video id="video-uso" muted loop playsinline preload="metadata" poster="assets/divulgacao/uso.jpg" aria-label="Gravação da tela do sistema: lotes, entregas e visitas" width="390" height="844"><source src="assets/divulgacao/uso.webm" type="video/webm"><source src="assets/divulgacao/uso.mp4" type="video/mp4"></video><span class="acende" aria-hidden="true"></span></div></div></div>
-        <button type="button" class="btn vazado btn-m pausa" id="video-pausa" aria-pressed="false">Pausar vídeo</button>
         <figcaption>O registro é feito pelo celular, no campo.</figcaption>
+        <button type="button" class="pausa" id="video-pausa" aria-pressed="false">Pausar animações</button>
       </figure>
     </div>
   </section>
@@ -351,16 +334,6 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
         <li class="rev" style="--atraso:.16s"><b data-conta="5">5</b><span>perfis de acesso</span></li>
         <li class="rev" style="--atraso:.24s"><b>0</b><span>planilha paralela</span></li>
       </ul>
-    </div>
-  </section>
-
-  <section class="cenas" id="cenas" aria-label="Em quatro frases">
-    <div class="quadro wrap">
-      <p class="frase"><i>01</i>Funciona <em>sem internet.</em></p>
-      <p class="frase"><i>02</i>Cada lote tem <em>código.</em></p>
-      <p class="frase"><i>03</i>Cada entrega chega a <em>uma família.</em></p>
-      <p class="frase"><i>04</i>Nome de agricultor <em>não sai da equipe.</em></p>
-      <div class="regua" aria-hidden="true"><span></span></div>
     </div>
   </section>
 
@@ -567,7 +540,7 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
     var ajusta = function () { W = cv.clientWidth; Hh = cv.clientHeight; cv.width = W * dpr; cv.height = Hh * dpr; ctxS.setTransform(dpr, 0, 0, dpr, 0, 0); };
     var nova = function (alto) { return { x: Math.random() * W, y: alto ? Math.random() * Hh : Hh + 10, t: 1.5 + Math.random() * 2.5, v: 8 + Math.random() * 18, o: 0.15 + Math.random() * 0.4, f: Math.random() * 6.28 }; };
     var quadro = function (t0) {
-      if (!vis || document.hidden) { sRoda = false; return; }
+      if (!vis || document.hidden || hero.classList.contains('parado')) { sRoda = false; return; }
       var t = t0 / 1000;
       ctxS.clearRect(0, 0, W, Hh);
       gr.forEach(function (g, i) {
@@ -586,22 +559,6 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
     liga();
   }
 
-  /* cenas em tela cheia: a frase muda com o quanto da seção já foi rolado */
-  var cenas = document.getElementById('cenas');
-  if (cenas && calmo) {
-    var cr = false;
-    var cena = function () {
-      cr = false;
-      var r = cenas.getBoundingClientRect(), total = r.height - window.innerHeight;
-      if (total <= 0) return;
-      var p = Math.min(0.999, Math.max(0, -r.top / total));
-      cenas.style.setProperty('--cp', p.toFixed(3));
-      cenas.setAttribute('data-cena', String(Math.floor(p * 4) + 1));
-    };
-    window.addEventListener('scroll', function () { if (!cr) { cr = true; requestAnimationFrame(cena); } }, { passive: true });
-    cena();
-  }
-
   /* mapas: o fio de luz se desenha quando o mapa entra na tela */
   var mapas = [].slice.call(document.querySelectorAll('[data-mapa]'));
   if (mapas.length) {
@@ -612,19 +569,15 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
     }
   }
 
-  /* vídeo do sistema em uso: toca só quando está na tela, sem som, e tem botão para pausar */
-  var vd = document.getElementById('video-uso'), vb = document.getElementById('video-pausa');
+  /* vídeo e animações da abertura: tocam sozinhos só quando estão na tela e um botão pausa tudo (vídeo, sementes e flutuação) */
+  var vd = document.getElementById('video-uso'), vb = document.getElementById('video-pausa'), noAlto = true;
   if (vd && vb) {
-    var manual = false;
-    var estado = function () { vb.textContent = vd.paused ? 'Tocar vídeo' : 'Pausar vídeo'; vb.setAttribute('aria-pressed', vd.paused ? 'true' : 'false'); };
+    var toca = function () { if (!hero.classList.contains('parado') && noAlto) { var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); } else vd.pause(); };
+    var texto = function () { var p = hero.classList.contains('parado'); vb.textContent = p ? 'Retomar animações' : 'Pausar animações'; vb.setAttribute('aria-pressed', p ? 'true' : 'false'); };
     if (!calmo || !('IntersectionObserver' in window)) { vd.removeAttribute('loop'); }
-    else new IntersectionObserver(function (es) {
-      if (manual) return;
-      if (es[0].isIntersecting) { var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); } else vd.pause();
-    }, { threshold: 0.4 }).observe(vd);
-    vd.addEventListener('play', estado); vd.addEventListener('pause', estado);
-    vb.addEventListener('click', function () { manual = true; if (vd.paused) { var q = vd.play(); if (q && q.catch) q.catch(function () {}); } else vd.pause(); });
-    estado();
+    else new IntersectionObserver(function (es) { noAlto = es[0].isIntersecting; toca(); }, { threshold: 0.4 }).observe(vd);
+    vb.addEventListener('click', function () { hero.classList.toggle('parado'); texto(); toca(); if (typeof liga === 'function') liga(); });
+    texto();
   }
 
   if (!enfeite) return;
