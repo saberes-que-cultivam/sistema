@@ -7,45 +7,52 @@
 <meta name="description" content="Saberes que Cultivam: bioinsumos, agroecologia e fortalecimento da agricultura familiar na região Nordeste. Projeto do IFRN Campus Apodi com recursos do Governo Federal.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#4b5e26">
+<meta name="theme-color" content="#14532d">
 <link rel="icon" href="assets/icon-192.png">
 <!-- Página pública do projeto, aberta pelo código QR das placas (26/11/2026). Sem programa, sem entrada de dados e sem nada do
      banco: só o que é público. Texto tirado da apresentação oficial do projeto (js/dados.js). -->
 <style>
-:root{--verde:#4b5e26;--verde-esc:#34421a;--sol:#e3b23c;--tinta:#1c2620;--tinta2:#55615a;--papel:#f7f5ef;--cartao:#fff;--linha:#e3ded2;--elo:#34421a}
-@media (prefers-color-scheme:dark){:root{--verde:#2f3d17;--verde-esc:#c9dc9c;--tinta:#eef0ea;--tinta2:#b9c0b6;--papel:#111713;--cartao:#1a211c;--linha:#2e3830;--elo:#c9dc9c}}
+/* @tokens-inicio (gerado por ferramentas/tokens.js a partir de css/tokens.json: não edite à mão) */
+:root { --space-1: 4px; --space-2: 8px; --space-3: 14px; --space-4: 24px; --space-5: 40px; --alvo: 44px; --btn-w: 21rem; --radius-sm: 2px; --radius-md: 4px; --radius-lg: 6px; --sombra-1: 0 1px 2px rgba(24, 36, 28, 0.12); --sombra-2: 0 6px 18px rgba(0, 0, 0, 0.14); --sombra-3: 0 8px 24px rgba(0, 0, 0, 0.18); --z-base: 1; --z-fixo: 20; --z-aviso: 30; --z-faixa: 40; --z-janela: 50; --z-camada: 60; --dur: 0.15s; --sombra-4: 0 1px 2px rgba(24, 36, 28, 0.04), 0 24px 56px -16px rgba(24, 36, 28, 0.16); --sombra-suave: 0 1px 2px rgba(24, 36, 28, 0.04), 0 10px 26px rgba(24, 36, 28, 0.07); --sombra-realce: 0 6px 16px -6px color-mix(in srgb, var(--accent) 60%, transparent); --sombra-cima: 0 -6px 20px color-mix(in srgb, var(--txt-1) 10%, transparent); --sombra-borda-esq: -10px 0 10px -10px rgba(0, 0, 0, 0.28); --anel-1: 0 0 0 1px; --anel-2: 0 0 0 2px; --anel-3: 0 0 0 3px; --anel-4: 0 0 0 4px; --anel-10: 0 0 0 10px; --anel-int-1: inset 0 0 0 1px; --anel-int-2: inset 0 0 0 2px; --anel-int-3: inset 0 0 0 3px; --faixa-4: inset 4px 0 0; --faixa-5: inset 5px 0 0; --borda-baixo: inset 0 -1px 0; --z-tras: -1; --z-menu: 5; --z-topo: 15; --z-toast: 31; --z-acima: 2000; --dur-2: 0.25s; --dur-3: 0.5s; --dur-4: 1s; --dur-5: 2s; --dur-6: 4s; --space-2px: 2px; --space-6px: 6px; --space-10px: 10px; --space-12px: 12px; --space-16px: 16px; --space-18px: 18px; --space-20px: 20px; --space-22px: 22px; --space-28px: 28px; --space-32px: 32px;
+  --bg: #f2f5f3; --surface: #ffffff; --line: #d5ddd8; --ink: #14211b; --muted: #46544c; --accent: #14532d; --accent-ink: #ffffff; --soft: #e8eeea; --ipe: #c8921a; --ipe-ink: #1c1c1c; --ok: #0f766e; --foco: #1f5a85; --glow: rgba(20, 83, 45, 0.16); --rod-bg: #14532d; --rod-ink: #ffffff; --rod-2: #d5ddd8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f1713; --surface: #17221c; --line: #2a3a31; --ink: #e8efe9; --muted: #a9b8ae; --accent: #7fd49c; --accent-ink: #0a0f0c; --soft: #2a4233; --ipe: #e3b23c; --ipe-ink: #1c1c1c; --ok: #4fd1c5; --foco: #7db7e8; --glow: rgba(127, 212, 156, 0.16); --rod-bg: #17221c; --rod-ink: #e8efe9; --rod-2: #a9b8ae; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0f1713; --surface: #17221c; --line: #2a3a31; --ink: #e8efe9; --muted: #a9b8ae; --accent: #7fd49c; --accent-ink: #0a0f0c; --soft: #2a4233; --ipe: #e3b23c; --ipe-ink: #1c1c1c; --ok: #4fd1c5; --foco: #7db7e8; --glow: rgba(127, 212, 156, 0.16); --rod-bg: #17221c; --rod-ink: #e8efe9; --rod-2: #a9b8ae; color-scheme: dark; }
+/* @tokens-fim */
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:var(--papel);line-height:1.6;font-size:1.0625rem}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:1.0625rem}
 .w{max-width:62rem;margin:0 auto;padding:0 1.25rem}
-.pular{position:absolute;left:-999rem}.pular:focus{left:.5rem;top:.5rem;background:#fff;color:#1c2620;padding:.5rem .75rem;border-radius:.5rem;z-index:2}
-header{background:var(--verde);color:#fff}
+.pular{position:absolute;left:-999rem}.pular:focus{left:.5rem;top:.5rem;background:var(--surface);color:var(--ink);padding:.5rem .75rem;border-radius:var(--radius-md);z-index:2}
+header{background:var(--rod-bg);color:var(--rod-ink)}
 .topo{display:flex;align-items:center;gap:.75rem;padding:1rem 0;font-weight:700}
-.selo{width:2.25rem;height:2.25rem;border-radius:.6rem;background:var(--sol);display:grid;place-items:center;flex:none}
+.selo{color:var(--ipe-ink);width:2.25rem;height:2.25rem;border-radius:var(--radius-md);background:var(--ipe);display:grid;place-items:center;flex:none}
 .heroi{padding:1.5rem 0 2.75rem}
 .chamada{letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin:0}
 h1{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.12;margin:.35em 0 .45em;max-width:18em}
 .heroi p.lide{font-size:1.12rem;max-width:40em;margin:0}
-.faixa{background:var(--sol);color:#1c2620;font-weight:600;font-size:.98rem}
+.faixa{background:var(--ipe);color:var(--ipe-ink);font-weight:600;font-size:.98rem}
 .faixa .w{padding:.7rem 1.25rem}
-main section{padding:2.1rem 0;border-bottom:1px solid var(--linha)}
-h2{font-size:1.4rem;margin:0 0 .85rem;color:var(--verde-esc)}
+main section{padding:2.1rem 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.4rem;margin:0 0 .85rem;color:var(--accent)}
 p{margin:0 0 .9rem;max-width:44em}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;list-style:none;margin:0;padding:0}
-.nums li{background:var(--cartao);border:1px solid var(--linha);border-radius:.9rem;padding:1rem}
-.nums b{display:block;font-size:2rem;line-height:1.1;color:var(--verde-esc)}
-.nums span{font-size:.95rem;color:var(--tinta2)}
+.nums li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1rem}
+.nums b{display:block;font-size:2rem;line-height:1.1;color:var(--accent)}
+.nums span{font-size:.95rem;color:var(--muted)}
 .duas{display:grid;grid-template-columns:1.15fr 1fr;gap:1.75rem}
 ul.lista{margin:0;padding-left:1.15em}ul.lista li{margin-bottom:.5em}
-dl.ficha{margin:0;background:var(--cartao);border:1px solid var(--linha);border-radius:.9rem;overflow:hidden}
-dl.ficha div{display:grid;grid-template-columns:40% 1fr;gap:.75rem;padding:.7rem .9rem;border-bottom:1px solid var(--linha)}
+dl.ficha{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+dl.ficha div{display:grid;grid-template-columns:40% 1fr;gap:.75rem;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
 dl.ficha div:last-child{border-bottom:0}
-dt{color:var(--tinta2);font-weight:600}dd{margin:0}
-.marcas{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem 2.5rem;background:#fff;color:#1a1a1a;border:1px solid var(--linha);border-radius:.9rem;padding:1.3rem;list-style:none;margin:0}
+dt{color:var(--muted);font-weight:600}dd{margin:0}
+.marcas{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem 2.5rem;background:#fff;color:#1c2620;border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.3rem;list-style:none;margin:0}
 .marcas img{height:2.9rem;width:auto;display:block}
 .min{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;text-align:right;line-height:1.5}.min b{font-weight:900}
-a{color:var(--elo);font-weight:600}
-a:focus-visible{outline:3px solid var(--sol);outline-offset:2px;border-radius:.2rem}
-footer{padding:1.4rem 0 2.2rem;font-size:.92rem;color:var(--tinta2)}
+a{color:var(--accent);font-weight:600}
+a:focus-visible{outline:3px solid var(--ipe);outline-offset:2px;border-radius:var(--radius-sm)}
+footer{padding:1.4rem 0 2.2rem;font-size:.92rem;color:var(--muted)}
 @media (max-width:47.5rem){.nums{grid-template-columns:1fr}.duas{grid-template-columns:1fr}dl.ficha div{grid-template-columns:1fr;gap:.1rem}.marcas img{height:2.4rem}}
 @media print{header{background:none;color:#000}.faixa{background:none}}
 </style>
@@ -54,7 +61,7 @@ footer{padding:1.4rem 0 2.2rem;font-size:.92rem;color:var(--tinta2)}
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header>
   <div class="w">
-    <div class="topo"><span class="selo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c2620" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 2-7 0-10-2 3 0 6 0 10z"/><path d="M12 15c-3-1-6-1-8-4 3-1 6 0 8 4z"/><path d="M12 15c3-1 6-1 8-4-3-1-6 0-8 4z"/></svg></span>Saberes que Cultivam</div>
+    <div class="topo"><span class="selo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 2-7 0-10-2 3 0 6 0 10z"/><path d="M12 15c-3-1-6-1-8-4 3-1 6 0 8 4z"/><path d="M12 15c3-1 6-1 8-4-3-1-6 0-8 4z"/></svg></span>Saberes que Cultivam</div>
     <div class="heroi">
       <p class="chamada">Rede BioAF Nordeste · IFRN Campus Apodi</p>
       <h1>Bioinsumos, agroecologia e fortalecimento da agricultura familiar na região Nordeste</h1>
