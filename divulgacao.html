@@ -199,26 +199,28 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
 .hero.cena .btn:hover { background: transparent; color: var(--c-acc); box-shadow: none; }
 .hero.cena .btn.vazado { background: transparent; color: var(--c-ink); border-color: rgba(255, 255, 255, .7); }
 .hero.cena .btn.vazado:hover { background: var(--c-ink); color: #0a0f0c; }
-.hero.cena .foto { translate: 0 calc(var(--hp, 0) * -70px); }
-.hero.cena .wrap > div:first-child { translate: 0 calc(var(--hp, 0) * -22px); }
+@media (min-width: 1101px) {
+  .hero.cena .foto { translate: 0 calc(var(--hp, 0) * -70px); }
+  .hero.cena .wrap > div:first-child { translate: 0 calc(var(--hp, 0) * -22px); }
+}
 .hero.cena .sementes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .hero.cena .wrap { position: relative; z-index: 1; }
 .hero.cena::before { content: ""; position: absolute; inset: -20% -10%; z-index: 0; pointer-events: none; background: radial-gradient(40% 50% at 82% 55%, color-mix(in srgb, var(--c-acc) 22%, transparent), transparent 70%); translate: 0 calc(var(--hp, 0) * 90px); }
-.hero.cena .fq { position: relative; width: min(100%, 290px); margin-inline: auto; }
+.hero.cena .fq { position: relative; width: min(100%, 290px); margin: 0 auto 64px; }
 .hero.cena .fq::before { content: ""; position: absolute; inset: -14% -40%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--c-acc) 30%, transparent), transparent 72%); animation: respira 7s ease-in-out infinite; }
 .hero.cena .fq-in { animation: flutua 9s ease-in-out infinite; }
 .hero.cena .celular { border-color: rgba(255, 255, 255, .14); background: #0a0f0c; outline: 1px solid rgba(127, 212, 156, .35); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .06); }
-.hero.cena .celular video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 24px; }
-.hero.cena .fq .acende { position: absolute; inset: 0; background: #0a0f0c; opacity: 0; animation: acende 1.8s .9s cubic-bezier(.3, .6, .2, 1) backwards; }
-.hero.cena .pausa { position: absolute; top: calc(50% - 22px); left: calc(50% - 22px); z-index: 2; opacity: .88; background: rgba(10, 15, 12, .88); display: grid; place-items: center; width: var(--alvo); height: var(--alvo); padding: 0; border: 1px solid rgba(255, 255, 255, .5); color: var(--c-ink); cursor: pointer; }
+.hero.cena .celular .quadro { position: absolute; inset: 0; border-radius: 24px; background: #0a0f0c url(assets/divulgacao/uso.jpg) center top / cover no-repeat; }
+.hero.cena .celular video { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 24px; opacity: 0; transition: opacity .35s; }
+.hero.cena .celular.tocando video { opacity: 1; }
+.hero.cena .pausa { position: absolute; top: calc(100% + 14px); left: calc(50% - 22px); z-index: 2; opacity: .88; background: rgba(10, 15, 12, .88); display: grid; place-items: center; width: var(--alvo); height: var(--alvo); padding: 0; border: 1px solid rgba(255, 255, 255, .5); color: var(--c-ink); cursor: pointer; }
 .hero.cena .pausa:hover, .hero.cena .pausa:focus-visible { opacity: 1; background: rgba(10, 15, 12, .95); border-color: var(--c-acc); color: var(--c-acc); }
 
 .hero.cena .pausa .i-toca, .hero.cena.parado .pausa .i-pausa { display: none; }
 .hero.cena.parado .pausa .i-toca { display: block; }
-.hero.cena.parado .fq-in, .hero.cena.parado .fq::before, .hero.cena.parado .fq .acende { animation-play-state: paused; }
+.hero.cena.parado .fq-in, .hero.cena.parado .fq::before { animation-play-state: paused; }
 @keyframes flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes respira { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
-@keyframes acende { from { opacity: .94; } 35% { opacity: .94; } to { opacity: 0; } }
 .hero.cena .foto figcaption { margin-top: 18px; padding: 2px 0 2px 14px; border-left: 4px solid var(--c-acc); font-size: 15px; line-height: 1.4; text-wrap: balance; color: var(--c-ink); color: var(--c-ink); }
 .js .hero.cena .ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
 .js .hero.cena .ln > span { display: block; transform: translateY(108%); animation: sobe-linha .95s cubic-bezier(.2, .7, .2, 1) forwards; }
@@ -268,7 +270,7 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .rev { opacity: 1; transform: none; }
   .js .hero.cena .ln > span { transform: none; }
-  .hero.cena .sementes, .hero.cena .fq .acende { display: none; }
+  .hero.cena .sementes { display: none; }
 }
 @media print {
   .topo, .topo-btn, .cursor { display: none; }
@@ -281,7 +283,7 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
   .hero.cena .lugares li { background: none; color: #000; border-color: #000; }
   .hero.cena .lugares b { background: none; color: #000; border: 2px solid #000; }
   .hero.cena .fq-in, .hero.cena .fq::before { animation: none; }
-  .hero.cena .fq .acende, .hero.cena .sementes, .hero.cena::before, .hero.cena .pausa { display: none; }
+  .hero.cena .sementes, .hero.cena::before, .hero.cena .pausa { display: none; }
   .hero.cena h1, .hero.cena h1 em, .hero.cena p.chamada, .hero.cena p.lead, .hero.cena .eyebrow { color: #000; }
   .js .hero.cena .ln > span { transform: none; animation: none; }
   .numeros { background: none; color: #000; border-block: 2px solid #000; }
@@ -331,7 +333,7 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
         </div>
       </div>
       <figure class="foto rev" style="--atraso:.15s" data-tilt>
-        <div class="fq"><div class="fq-in"><div class="celular"><video id="video-uso" muted loop playsinline preload="metadata" poster="assets/divulgacao/uso.jpg" aria-label="Gravação da tela do sistema: lotes, entregas e visitas" width="390" height="844"><source src="assets/divulgacao/uso.webm" type="video/webm"><source src="assets/divulgacao/uso.mp4" type="video/mp4"></video><span class="acende" aria-hidden="true"></span></div></div><button type="button" class="pausa" id="video-pausa" aria-pressed="false" aria-label="Pausar animações" title="Pausar animações"><svg class="i-pausa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" fill="none"/></svg><svg class="i-toca" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></div>
+        <div class="fq"><div class="fq-in"><div class="celular"><span class="quadro" aria-hidden="true"></span><video id="video-uso" muted loop playsinline preload="metadata" poster="assets/divulgacao/uso.jpg" aria-label="Gravação da tela do sistema: lotes, entregas e visitas" width="390" height="844"><source src="assets/divulgacao/uso.webm" type="video/webm"><source src="assets/divulgacao/uso.mp4" type="video/mp4"></video></div></div><button type="button" class="pausa" id="video-pausa" aria-pressed="false" aria-label="Pausar animações" title="Pausar animações"><svg class="i-pausa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" fill="none"/></svg><svg class="i-toca" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></div>
       </figure>
     </div>
   </section>
@@ -584,6 +586,7 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
   if (vd && vb) {
     var toca = function () { if (!hero.classList.contains('parado') && noAlto) { var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); } else vd.pause(); };
     var texto = function () { var p = hero.classList.contains('parado'), t = p ? 'Retomar animações' : 'Pausar animações'; vb.setAttribute('aria-label', t); vb.setAttribute('title', t); vb.setAttribute('aria-pressed', p ? 'true' : 'false'); };
+    vd.addEventListener('playing', function () { vd.parentNode.classList.add('tocando'); }); /* o vídeo só aparece quando de fato toca; até lá fica o quadro parado, que também vale quando o aparelho não deixa tocar sozinho */
     if (!calmo || !('IntersectionObserver' in window)) { vd.removeAttribute('loop'); }
     else new IntersectionObserver(function (es) { noAlto = es[0].isIntersecting; toca(); }, { threshold: 0.4 }).observe(vd);
     vb.addEventListener('click', function () { hero.classList.toggle('parado'); texto(); toca(); if (typeof liga === 'function') liga(); });
