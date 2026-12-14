@@ -82,6 +82,13 @@ a { color: var(--accent); }
   .menu a, .menu button.dd-b { padding: 10px 8px; font-size: 14px; }
   .menu a.btn { margin-left: 4px; padding: 10px 10px; font-size: 13px; }
 }
+@media (max-width: 300px) {
+  .topo .wrap { flex-wrap: wrap; }
+  .menu { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .menu a.btn { margin-left: 0; white-space: normal; }
+  .hero h1 { font-size: 30px; overflow-wrap: anywhere; }
+  .hero .eyebrow, h2, h3 { overflow-wrap: anywhere; }
+}
 
 /* abertura */
 .hero { padding: 72px 0 56px; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--bg)), var(--bg)); }
@@ -170,7 +177,7 @@ footer .fl { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-conten
 footer .fl a { color: var(--rod-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; min-height: 44px; display: inline-flex; align-items: center; }
 footer .fl a:hover { text-decoration-thickness: 2px; }
 footer .fl a:focus-visible { outline: 3px solid var(--rod-ink); outline-offset: 3px; }
-@media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr; } footer .fd { text-align: left; justify-items: start; } footer .fl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; } footer .wrap { padding-bottom: 72px; } }
+@media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr; } footer .fd { text-align: left; justify-items: start; } footer .fl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; } footer .fl a { justify-self: start; } footer .wrap { padding-bottom: 72px; } }
 
 /* aparecer ao rolar */
 .js .rev { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--atraso, 0s); }
@@ -190,7 +197,7 @@ footer .fl a:focus-visible { outline: 3px solid var(--rod-ink); outline-offset: 
 .cursor.sobre { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: var(--glow); }
 
 /* cinema (12/12/2026): abertura escura com a foto em zoom lento, linhas do título que sobem, e a rastreabilidade em palco (o celular troca de tela
-   a cada passo, ao rolar). Só transform e opacity; sem vídeo, sem biblioteca; "reduzir movimento" e celular simples caem no layout de antes. */
+   a cada passo, ao rolar). Só transform e opacity; sem vídeo, sem biblioteca; "reduzir movimento" e aparelho de pouca memória caem no layout de antes. */
 .hero.cena { --c-bg: #0f1713; --c-ink: #e8efe9; --c-mut: #a9b8ae; --c-acc: #7fd49c; position: relative; isolation: isolate; overflow: hidden; min-height: min(92svh, 860px); display: flex; align-items: center; padding: 88px 0 72px; background: radial-gradient(120% 90% at 78% 40%, color-mix(in srgb, var(--c-acc) 14%, var(--c-bg)) 0%, var(--c-bg) 62%); color: var(--c-ink); }
 .hero.cena .wrap { width: min(1120px, 100% - 32px); }
 .hero.cena .eyebrow { color: var(--c-acc); }
