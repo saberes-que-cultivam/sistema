@@ -18,6 +18,7 @@
   :root:not([data-theme="light"]) { --bg: #0f1713; --surface: #17221c; --line: #2a3a31; --ink: #e8efe9; --muted: #a9b8ae; --accent: #7fd49c; --accent-ink: #0a0f0c; --soft: #2a4233; --ipe: #e3b23c; --ipe-ink: #1c1c1c; --ok: #4fd1c5; --foco: #7db7e8; --glow: rgba(127, 212, 156, 0.16); --rod-bg: #17221c; --rod-ink: #e8efe9; --rod-2: #a9b8ae; color-scheme: dark; }
 }
 :root[data-theme="dark"] { --bg: #0f1713; --surface: #17221c; --line: #2a3a31; --ink: #e8efe9; --muted: #a9b8ae; --accent: #7fd49c; --accent-ink: #0a0f0c; --soft: #2a4233; --ipe: #e3b23c; --ipe-ink: #1c1c1c; --ok: #4fd1c5; --foco: #7db7e8; --glow: rgba(127, 212, 156, 0.16); --rod-bg: #17221c; --rod-ink: #e8efe9; --rod-2: #a9b8ae; color-scheme: dark; }
+:root[data-contraste] { --bg: #000000; --surface: #000000; --line: #ffffff; --ink: #ffffff; --muted: #ffffff; --accent: #7dffc0; --accent-ink: #000000; --soft: #000000; --ipe: #ffd24d; --ipe-ink: #000000; --ok: #7dffc0; --foco: #ffd24d; --glow: rgba(125, 255, 192, 0.16); --rod-bg: #000000; --rod-ink: #ffffff; --rod-2: #ffffff; color-scheme: dark; }
 /* @tokens-fim */
 * { box-sizing: border-box; }
 html { scroll-padding-top: 84px; }
@@ -49,6 +50,10 @@ a { color: var(--accent); }
 .menu button.dd-b { white-space: nowrap; }
 .menu a:hover::after, .menu a.ativo::after, .menu button.dd-b:hover::after { transform: scaleX(1); }
 .menu a.ativo { color: var(--accent); font-weight: 600; }
+.menu button.ct-btn { font: inherit; font-size: 15px; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 0; min-width: 44px; min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.menu button.ct-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.menu button.ct-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 700px) { .menu button.ct-btn { padding: 0; } .ct-btn .ct-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .dd { position: relative; }
 .dd-l { position: absolute; top: calc(100% + 4px); right: 0; min-width: 240px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(0, 0, 0, .14); padding: 6px; opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden; transition: opacity .15s, transform .15s, visibility .15s; }
 .dd.aberto .dd-l { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
@@ -160,12 +165,33 @@ section.bloco.fundo { background: var(--surface); border-block: 1px solid var(--
 .faixa-cta .btn:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
 .faixa-cta h2 { letter-spacing: -0.01em; line-height: 1.12; text-wrap: balance; }
 footer { padding: 44px 0 96px; background: var(--rod-bg); color: var(--rod-2); font-size: 15px; }
-footer .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: start; }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 28px 56px; align-items: start; }
+footer .fm { display: flex; gap: 16px; align-items: flex-start; }
+footer .fi { flex: none; width: 56px; height: 56px; border-radius: 0; display: block; }
 footer b { display: block; color: var(--rod-ink); font-size: 20px; margin-bottom: 4px; }
-footer .fd { font-size: 14px; line-height: 1.5; display: grid; gap: 6px; padding-left: 40px; border-left: 1px solid rgba(255, 255, 255, 0.18); }
+footer .fd { font-size: 14px; line-height: 1.5; display: grid; gap: 6px; text-align: right; justify-items: end; }
 footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
-@media (max-width: 860px) { footer .wrap { gap: 24px 32px; } footer .fd { padding-left: 28px; } }
-@media (max-width: 600px) { footer { text-align: center; } footer .wrap { grid-template-columns: 1fr; justify-items: center; } footer .fd { padding: 20px 0 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.18); justify-items: center; max-width: 46ch; } }
+footer .fl { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+footer .fl a { color: var(--rod-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; min-height: 44px; display: inline-flex; align-items: center; }
+footer .fl a:hover { text-decoration-thickness: 2px; }
+footer .fl a:focus-visible { outline: 3px solid var(--rod-ink); outline-offset: 3px; }
+@media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr; } footer .fd { text-align: left; justify-items: start; } footer .fl { justify-content: flex-start; gap: 0 28px; } }
+
+/* alto contraste (botão do cabeçalho): cores dos tokens, sem degradê, brilho nem sombra */
+:root[data-contraste] .topo { background: var(--bg); backdrop-filter: none; border-bottom-color: var(--line); box-shadow: none; }
+:root[data-contraste] .marca img, :root[data-contraste] .foto img, :root[data-contraste] .cartao:hover { box-shadow: none; }
+:root[data-contraste] .hero { background: var(--bg); }
+:root[data-contraste] .cartao::before { display: none; }
+:root[data-contraste] .hero.cena { --c-bg: #000; --c-ink: #fff; --c-mut: #fff; --c-acc: #7dffc0; background: #000; }
+:root[data-contraste] .hero.cena::before, :root[data-contraste] .hero.cena .fq::before, :root[data-contraste] .hero.cena .sementes { display: none; }
+:root[data-contraste] .hero.cena .lugares li { background: #000; border-color: #fff; }
+:root[data-contraste] .hero.cena .btn.vazado { border-color: #fff; }
+:root[data-contraste] .hero.cena .celular { border-color: #fff; outline-color: #fff; box-shadow: none; }
+:root[data-contraste] .hero.cena .pausa { opacity: 1; background: #000; border-color: #fff; }
+:root[data-contraste] .mp-est { fill: #000; stroke: #fff; }
+:root[data-contraste] .mp-mun { fill: rgba(125, 255, 192, .35); stroke: #7dffc0; }
+:root[data-contraste] footer .fl { border-top-color: #fff; }
+:root[data-contraste] .bloco.escuro { background: #000; }
 
 /* aparecer ao rolar */
 .js .rev { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--atraso, 0s); }
@@ -290,10 +316,15 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
   .btn, .btn.vazado { background: none; color: #000; border-color: #000; }
   footer { background: none; color: #000; border-top: 2px solid #000; }
   footer b, footer .fd span:first-child { color: #000; }
-  footer .fd { border-color: #000; }
+  footer .fl { border-color: #000; }
+  footer .fl a { color: #000; }
   .trilha li::before, .lugares b { background: none; color: #000; border: 2px solid #000; }
 }
 </style>
+<script>
+/* alto contraste: vale antes de a página aparecer (o que a pessoa escolheu, ou a preferência do aparelho) */
+(function () { var ligado = false; try { var v = localStorage.getItem('sqc-contraste'); ligado = v === null ? matchMedia('(prefers-contrast: more)').matches : v === '1'; } catch (e) { ligado = false; } if (ligado) document.documentElement.setAttribute('data-contraste', ''); })();
+</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -311,6 +342,7 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
           <a href="#parceiros">Parceiros e financiadores</a>
         </div>
       </div>
+      <button type="button" class="ct-btn" id="ct-btn" aria-pressed="false" aria-label="Alto contraste"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="ct-t">Contraste</span></button>
       <a class="btn btn-m" href="https://saberes-que-cultivam.github.io/sistema/" data-magnetico>Entrar no sistema</a>
     </nav>
   </div>
@@ -449,8 +481,14 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
 
 <footer>
   <div class="wrap">
-    <div><b>Saberes que Cultivam</b>Bioinsumos, agroecologia e agricultura familiar</div>
+    <div class="fm"><img class="fi" src="assets/icon-192.png" alt="" width="56" height="56"><div><b>Saberes que Cultivam</b>Bioinsumos, agroecologia e agricultura familiar</div></div>
     <div class="fd"><span>IFRN Campus Apodi · SEAB/MDA · FUNCERN</span><span>Projeto com o Ministério do Desenvolvimento Agrário e Agricultura Familiar</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
+    <nav class="fl" aria-label="Links do rodapé">
+      <a href="https://saberes-que-cultivam.github.io/sistema/">Entrar no sistema</a>
+      <a href="https://saberes-que-cultivam.github.io/sistema/?simulacao">Experimentar sem cadastro</a>
+      <a href="#campo">O que o sistema faz</a>
+      <a href="#inicio">Voltar ao início</a>
+    </nav>
   </div>
 </footer>
 
@@ -639,6 +677,20 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
   document.addEventListener('pointerleave', function () { cur.classList.remove('on'); });
   window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') cur.classList.remove('on'); }, { passive: true });
   window.addEventListener('blur', function () { cur.classList.remove('on'); });
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.documentElement, bt = document.getElementById('ct-btn');
+  if (!bt) return;
+  function pinta() { bt.setAttribute('aria-pressed', raiz.hasAttribute('data-contraste') ? 'true' : 'false'); }
+  pinta();
+  bt.addEventListener('click', function () {
+    var liga = !raiz.hasAttribute('data-contraste');
+    if (liga) raiz.setAttribute('data-contraste', ''); else raiz.removeAttribute('data-contraste');
+    try { localStorage.setItem('sqc-contraste', liga ? '1' : '0'); } catch (e) { /* sem armazenamento: vale só nesta visita */ }
+    pinta();
+  });
 })();
 </script>
 </body>
