@@ -197,6 +197,11 @@ footer .fl { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 32p
   footer .fd { justify-items: end; text-align: right; padding-top: 0; border-top: 0; max-width: 28em; }
   footer .fl { grid-column: 1 / -1; justify-content: space-between; gap: 4px 32px; padding-top: 20px; border-top: 1px solid var(--topo-linha); }
 }
+/* computador: cada frase das instituições e da LGPD cabe numa linha só */
+@media (min-width: 1100px) {
+  footer .fd { max-width: none; }
+  footer .fd span { white-space: nowrap; }
+}
 footer .fl a { color: var(--rod-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; min-height: 44px; display: inline-flex; align-items: center; }
 footer .fl a:hover { text-decoration-thickness: 2px; }
 footer .fl a:focus-visible { outline: 3px solid var(--rod-ink); outline-offset: 3px; }
