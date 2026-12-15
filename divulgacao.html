@@ -133,6 +133,7 @@ a { color: var(--accent); }
 section.bloco { padding: 80px 0; }
 section.bloco.fundo { background: var(--surface); border-block: 1px solid var(--line); }
 .bloco h2 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.01em; margin: 10px 0 14px; max-width: 18em; }
+@media (min-width: 1100px) { .bloco h2.uma-linha { max-width: none; } } /* 15/12/2026: o título longo cabe numa linha só no computador */
 .bloco .sub { color: var(--muted); font-size: 18px; max-width: 40em; text-wrap: balance; }
 .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
 @media (max-width: 720px) { .grade { grid-template-columns: 1fr; } }
@@ -445,7 +446,7 @@ footer .fl a:focus-visible { outline: 3px solid var(--rod-ink); outline-offset: 
   <section class="bloco fundo" id="gestao">
     <div class="wrap">
       <p class="eyebrow rev">Gestão do projeto</p>
-      <h2 class="rev">Metas, recursos e prestação de contas num lugar só.</h2>
+      <h2 class="rev uma-linha">Metas, recursos e prestação de contas num lugar só.</h2>
       <div class="grade">
         <article class="cartao rev" data-tilt><span class="n">01</span><h3>Indicadores em tempo real</h3><p>As metas calculadas pelos registros, com o que pede atenção e a projeção no ritmo atual.</p></article>
         <article class="cartao rev" data-tilt style="--atraso:.06s"><span class="n">02</span><h3>Financeiro</h3><p>Importa a planilha de execução e mostra o que muda antes de gravar: recebido, pago, comprometido e disponível.</p></article>
@@ -457,7 +458,7 @@ footer .fl a:focus-visible { outline: 3px solid var(--rod-ink); outline-offset: 
   <section class="bloco" id="parceiros">
     <div class="wrap">
       <p class="eyebrow rev">Parceiros e financiadores</p>
-      <h2 class="rev">Acompanhamento transparente, sem expor ninguém.</h2>
+      <h2 class="rev uma-linha">Acompanhamento transparente, sem expor ninguém.</h2>
       <div class="grade">
         <article class="cartao rev" data-tilt><h3>Resultados em números</h3><p>Famílias atendidas, municípios, insumo entregue e participação de mulheres.</p></article>
         <article class="cartao rev" data-tilt style="--atraso:.06s"><h3>Proteção de dados (LGPD)</h3><p>Nome de agricultor não sai da equipe: para fora, cada família aparece só por um número.</p></article>
@@ -520,7 +521,8 @@ footer .fl a:focus-visible { outline: 3px solid var(--rod-ink); outline-offset: 
   function aoRolar() {
     espera = false;
     topo.classList.toggle('rolou', window.scrollY > 8);
-    btn.classList.toggle('mostra', window.scrollY > Math.max(600, window.innerHeight));
+    var pe = document.querySelector('footer'), peVisto = pe && pe.getBoundingClientRect().top < window.innerHeight; /* o rodapé já tem "Voltar ao início": o botão não o cobre (padrão do Manejo Sanitário, 15/12/2026) */
+    btn.classList.toggle('mostra', window.scrollY > Math.max(600, window.innerHeight) && !peVisto);
     var ref = window.scrollY + 120, atual = -1;
     secoes.forEach(function (s, i) { if (s && s.offsetTop <= ref) atual = i; });
     links.forEach(function (a, i) { a.classList.toggle('ativo', i === atual); if (i === atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
