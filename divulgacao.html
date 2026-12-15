@@ -190,12 +190,18 @@ footer .fd { max-width: 46ch; font-size: 14px; line-height: 1.5; display: grid; 
 footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
 footer .fl { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 32px; }
 /* tablet e computador (padrão do Manejo Sanitário): marca à esquerda, instituições e LGPD à direita, atalhos embaixo na largura da página */
-@media (min-width: 48em) {
+@media (min-width: 36em) {
   footer { padding: 56px 0 40px; text-align: left; }
   footer .wrap { grid-template-columns: 1fr auto; align-items: center; justify-items: stretch; gap: 28px 56px; }
   footer .fm { justify-content: flex-start; }
-  footer .fd { justify-items: end; text-align: right; padding-top: 0; border-top: 0; max-width: 28em; }
+  footer .fd { justify-items: end; text-align: right; padding-top: 0; border-top: 0; max-width: 24em; }
   footer .fl { grid-column: 1 / -1; justify-content: space-between; gap: 4px 32px; padding-top: 20px; border-top: 1px solid var(--topo-linha); }
+}
+/* celular deitado: coluna da direita mais estreita para a marca respirar */
+@media (min-width: 36em) and (max-width: 47.99em) {
+  footer .fd { max-width: 22em; font-size: 13px; }
+  footer .fd span:first-child { font-size: 13px; }
+  footer .fl { justify-content: space-between; }
 }
 /* computador: cada frase das instituições e da LGPD cabe numa linha só */
 @media (min-width: 1100px) {
