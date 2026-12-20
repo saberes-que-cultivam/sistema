@@ -171,6 +171,8 @@ section.bloco.fundo { background: var(--surface); border-block: 1px solid var(--
 .faixa-cta h2 { max-width: 16em; margin-inline: auto; font-size: clamp(30px, 5vw, 48px); }
 .faixa-cta .acoes { display: grid; grid-auto-flow: column; grid-auto-columns: var(--btn-w); gap: 14px; width: max-content; max-width: 100%; margin: 30px auto 0; }
 @media (max-width: 720px) { .hero .acoes, .faixa-cta .acoes { grid-auto-flow: row; grid-auto-columns: auto; width: 100%; } }
+/* tablet em pé: os dois botões do início ficam centralizados, na mesma posição dos do fim da página */
+@media (min-width: 721px) and (max-width: 1023px) { .hero .acoes { margin: 30px auto 0; } }
 .faixa-cta p { color: var(--muted); margin-top: 18px; }
 .faixa-cta { padding: 64px 0; background: var(--accent); color: var(--accent-ink); }
 .faixa-cta h2 { font-weight: 800; color: var(--accent-ink); }
