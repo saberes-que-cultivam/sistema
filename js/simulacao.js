@@ -55,9 +55,11 @@
     d.id = 'sim-faixa';
     d.setAttribute('role', 'note');
     const ir = x => `?simulacao=${x}`;
+    /* o dia que está aberto aparece marcado (moldura e negrito, sem link); os outros são links */
+    const item = (x, rot) => (x === dia ? `<span class="sim-at" aria-current="date">${rot}</span>` : `<a href="${ir(x)}">${rot}</a>`);
     d.innerHTML =
       `<b>Simulação com dados fictícios</b><span>Data simulada: ${br(dia)}. Nada aqui vai para o banco do projeto.</span>` +
-      `<span class="sim-ir">Ver em: <a href="${ir('2026-10-31')}">out/2026</a> · <a href="${ir('2027-01-31')}">jan/2027</a> · <a href="${ir('2027-04-30')}">abr/2027</a> · <a href="${ir('2027-07-31')}">fim do projeto</a> · <a href="${location.pathname}">sair da simulação</a></span>`;
+      `<span class="sim-ir">Ver em: ${item('2026-10-31', 'out/2026')} · ${item('2027-01-31', 'jan/2027')} · ${item('2027-04-30', 'abr/2027')} · ${item('2027-07-31', 'fim do projeto')} · <a href="${location.pathname}">sair da simulação</a></span>`;
     document.body.prepend(d);
     /* 28/10/2026 (telas diversas): a faixa presa no alto cobria o menu ao rolar (dobrável, smart TV). O menu desce a altura da faixa
        enquanto ela está presa; em tela baixa ou estreita a faixa rola junto com a página (CSS) e o menu volta ao topo. */
