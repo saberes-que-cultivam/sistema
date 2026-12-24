@@ -1050,6 +1050,10 @@
             .filter(a => a && a.municipio)
             .map(a => a.municipio + '/' + a.uf)
         ).size; /* 103: como o banco, só o número (antes de agrupar os municípios pequenos) */
+        /* 113: na demonstração, uma unidade de exemplo que autorizou (sem foto): mostra como a aba fica */
+        c.fotosOrgao = [
+          { id: 'demo-fam-1', nome: 'Unidade produtiva 01', municipio: 'Outros municípios', uf: 'RN', lat: -5.6, lng: -37.8, fotos: [] }
+        ];
         c.agricultores = R.paraOrgao(
           c.agricultores.map((a, i) => ({
             id: a.id,
