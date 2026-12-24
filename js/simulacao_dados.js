@@ -134,11 +134,11 @@
       ['u2', passos.u2]
     ].forEach(([u, p]) => {
       [
-        ['Biorreator de 500 L com agitador', 18000, 'servicos_pj'],
-        ['Estrutura coberta e bancadas', 26000, 'servicos_pj'],
-        ['Caixas d’água e tubulação', 9000, 'servicos_pj'],
-        ['Bomba e instalação elétrica', 7500, 'servicos_pj'],
-        ['Balança e medidores', 4500, 'servicos_pj'],
+        ['Biorreator de 500 L com agitador', 18000, 'equipamentos'],
+        ['Estrutura coberta e bancadas', 26000, 'consumo'],
+        ['Caixas d’água e tubulação', 9000, 'consumo'],
+        ['Bomba e instalação elétrica', 7500, 'consumo'],
+        ['Balança e medidores', 4500, 'equipamentos'],
         ['Material de laboratório', 5000, 'equipamentos']
       ].forEach(([descricao, valor, rubrica]) => {
         if (!ja(p[3])) return;
@@ -571,13 +571,13 @@
       i07: ['4.1', '1.1', '3.2'],
       i08: ['6.1', '3.1'],
       i09: ['3.1', '6.1', '5.2'],
-      i10: ['2.1'],
       i11: ['4.1', '1.1'],
       i12: ['3.3'],
       i13: ['4.1', '2.1'],
       i14: ['2.1'],
       i15: ['6.3'],
-      i16: ['3.2', '4.1']
+      i16: ['3.2', '4.1'],
+      i17: ['2.1']
     };
     const favorecido = {
       servicos_pj: 'Empresa fornecedora (fictícia)',
