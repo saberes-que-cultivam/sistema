@@ -185,25 +185,34 @@ section.bloco.fundo { background: var(--surface); border-block: 1px solid var(--
 .faixa-cta h2 { letter-spacing: -0.01em; line-height: 1.12; text-wrap: balance; }
 footer { padding: 44px 0 40px; background: var(--rod-bg); color: var(--rod-2); font-size: 15px; text-align: center; }
 footer .wrap { display: grid; gap: 24px; justify-items: center; }
-footer .fm { display: flex; gap: 16px; align-items: center; justify-content: center; text-align: left; }
+/* 25/12/2026: no celular a marca fica centralizada, como no rodapé do sistema */
+footer .fm { display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; text-align: center; text-wrap: balance; }
 footer .fi { flex: none; width: 56px; height: 56px; border-radius: 0; display: block; }
 footer b { display: block; color: var(--rod-ink); font-size: 20px; margin-bottom: 4px; }
 footer .fd { max-width: 46ch; font-size: 14px; line-height: 1.5; display: grid; gap: 6px; justify-items: center; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--rod-ink) 28%, transparent); }
 footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
-footer .fl { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 32px; }
+/* 25/12/2026: no celular os quatro atalhos ficam sempre dois a dois */
+footer .fl { display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; gap: 0 16px; font-size: 13px; white-space: nowrap; }
+@media (max-width: 340px) { footer .fl { grid-template-columns: auto; } }
 /* tablet e computador (padrão do Manejo Sanitário): marca à esquerda, instituições e LGPD à direita, atalhos embaixo na largura da página */
 @media (min-width: 36em) {
   footer { padding: 56px 0 40px; text-align: left; }
   footer .wrap { grid-template-columns: 1fr auto; align-items: center; justify-items: stretch; gap: 28px 56px; }
-  footer .fm { justify-content: flex-start; }
+  footer .fm { flex-direction: row; gap: 16px; justify-content: flex-start; text-align: left; }
   footer .fd { justify-items: end; text-align: right; padding-top: 0; border-top: 0; max-width: 24em; }
-  footer .fl { grid-column: 1 / -1; justify-content: space-between; gap: 4px 32px; padding-top: 20px; border-top: 1px solid var(--topo-linha); }
+  footer .fl { display: flex; flex-wrap: wrap; grid-column: 1 / -1; justify-content: space-between; gap: 4px 32px; font-size: 15px; padding-top: 20px; border-top: 1px solid var(--topo-linha); }
 }
-/* celular deitado: coluna da direita mais estreita para a marca respirar */
-@media (min-width: 36em) and (max-width: 47.99em) {
-  footer .fd { max-width: 22em; font-size: 13px; }
+/* celular deitado e tablet: uma coluna só, à esquerda, com cada frase das instituições e da LGPD numa linha (ao lado da marca elas quebravam em quatro linhas) */
+@media (min-width: 36em) and (max-width: 1099px) {
+  footer .wrap { grid-template-columns: 1fr; gap: 20px; }
+  footer .fd { max-width: none; font-size: 13px; justify-items: start; text-align: left; }
+  footer .fd span { white-space: nowrap; }
   footer .fd span:first-child { font-size: 13px; }
   footer .fl { justify-content: space-between; }
+}
+/* celular deitado estreito: os quatro atalhos não cabem numa linha; ficam dois a dois, à esquerda */
+@media (min-width: 36em) and (max-width: 699px) {
+  footer .fl { display: grid; grid-template-columns: auto auto; justify-content: start; justify-items: start; gap: 0 40px; }
 }
 /* computador: cada frase das instituições e da LGPD cabe numa linha só */
 @media (min-width: 1100px) {
@@ -480,7 +489,7 @@ footer .fl a:focus-visible { outline: 3px solid var(--rod-ink); outline-offset: 
 <footer>
   <div class="wrap">
     <div class="fm"><img class="fi" src="assets/icon-192.png" alt="" width="56" height="56"><div><b>Saberes que Cultivam</b>Bioinsumos, agroecologia e agricultura familiar</div></div>
-    <div class="fd"><span>IFRN Campus Apodi · SEAB/MDA · FUNCERN</span><span>Projeto com o Ministério do Desenvolvimento Agrário e Agricultura Familiar</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
+    <div class="fd"><span>IFRN Campus Apodi · SEAB/MDA · FUNCERN</span><span>Projeto com o Ministério do Desenvolvimento Agrário e Agricultura Familiar</span><span>Dados protegidos pela LGPD (Lei&nbsp;nº&nbsp;13.709/2018), usados só para o projeto.</span></div>
     <nav class="fl" aria-label="Links do rodapé">
       <a href="https://saberes-que-cultivam.github.io/sistema/">Entrar no sistema</a>
       <a href="https://saberes-que-cultivam.github.io/sistema/?simulacao">Experimentar sem cadastro</a>
