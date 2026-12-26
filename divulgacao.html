@@ -31,6 +31,8 @@
 :root[data-theme="dark"] { --bg: #0f1713; --surface: #17221c; --line: #2a3a31; --ink: #e8efe9; --muted: #a9b8ae; --accent: #7fd49c; --accent-ink: #0a0f0c; --soft: #2a4233; --ipe: #e3b23c; --ipe-ink: #1c1c1c; --ok: #4fd1c5; --foco: #7db7e8; --glow: rgba(127, 212, 156, 0.16); --rod-bg: #17221c; --rod-ink: #e8efe9; --rod-2: #a9b8ae; --topo-bg: color-mix(in srgb, #0f1713 92%, transparent); --topo-ink: #e8efe9; --topo-2: #a9b8ae; --topo-btn: #7fd49c; --topo-btn-ink: #0a0f0c; --topo-linha: rgba(255, 255, 255, 0.22); color-scheme: dark; }
 /* @tokens-fim */
 * { box-sizing: border-box; }
+/* 26/12/2026: no iPhone deitado o Safari aumenta por conta própria a letra de alguns blocos e não de outros; no rodapé, frases vizinhas ficavam de tamanhos diferentes. O sistema já tinha esta regra; a página de divulgação não */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html { scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -210,9 +212,9 @@ footer .fl { display: grid; grid-template-columns: auto auto; justify-content: c
 /* celular deitado e tablet: uma coluna só, à esquerda, com cada frase das instituições e da LGPD numa linha (ao lado da marca elas quebravam em quatro linhas) */
 @media (min-width: 36em) and (max-width: 1099px) {
   footer .wrap { grid-template-columns: 1fr; gap: 20px; }
-  footer .fd { max-width: none; font-size: 13px; justify-items: start; text-align: left; }
+  footer .fd { max-width: none; font-size: 14px; justify-items: start; text-align: left; }
   footer .fd span { white-space: nowrap; }
-  footer .fd span:first-child { font-size: 13px; }
+  footer .fd span:first-child { font-size: 14px; } /* as três frases do mesmo tamanho */
   footer .fl { justify-content: space-between; }
 }
 /* celular deitado estreito: os quatro atalhos não cabem numa linha; ficam dois a dois, à esquerda */
