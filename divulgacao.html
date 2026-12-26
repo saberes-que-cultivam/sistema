@@ -253,6 +253,9 @@ footer .fl a:focus-visible { outline: 3px solid var(--rod-ink); outline-offset: 
 .cursor.on { opacity: .75; }
 @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 .cursor.sobre { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: var(--glow); }
+/* sobre fundo verde ou escuro (cabeçalho, rodapé, bloco dos territórios) o anel verde sumia: ali ele fica branco */
+.cursor.claro { border-color: #fff; }
+.cursor.claro.sobre { background: rgba(255, 255, 255, .2); }
 
 /* cinema (12/12/2026): abertura escura com a foto em zoom lento, linhas do título que sobem, e (até 15/12/2026) a rastreabilidade em palco (o celular trocava de tela
    a cada passo, ao rolar). Só transform e opacity; sem vídeo, sem biblioteca; "reduzir movimento" e aparelho de pouca memória caem no layout de antes. */
@@ -682,6 +685,7 @@ footer .fl a:focus-visible { outline: 3px solid var(--rod-ink); outline-offset: 
     if (e.pointerType !== 'mouse') { cur.classList.remove('on'); return; } /* dedo ou caneta no tablet: sem anel */
     cx = e.clientX; cy = e.clientY; cur.classList.add('on');
     cur.classList.toggle('sobre', !!(e.target.closest && e.target.closest('a, button')));
+    cur.classList.toggle('claro', !!(e.target.closest && e.target.closest('.topo, footer, .escuro')));
     if (!rodando) { rodando = true; requestAnimationFrame(seguir); }
   }, { passive: true });
   document.addEventListener('pointerleave', function () { cur.classList.remove('on'); });
