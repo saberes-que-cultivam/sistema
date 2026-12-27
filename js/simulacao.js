@@ -1,5 +1,5 @@
 /* Saberes que Cultivam — SIMULAÇÃO: o sistema inteiro povoado com dados FICTÍCIOS, para ver como fica com o projeto andando.
-   Abre com  ?simulacao  no endereço (data simulada: fim do projeto, 31/07/2027) ou  ?simulacao=AAAA-MM-DD  (qualquer dia da vigência).
+   Abre com  ?simulacao  no endereço (data simulada: 31/01/2027, com o projeto andando: no fim da vigência não há o que praticar) ou  ?simulacao=AAAA-MM-DD  (qualquer dia da vigência).
    Na simulação: nada fala com o Supabase (vira modo demonstração), os dados ficam só neste navegador, o relógio do sistema
    passa a marcar a data escolhida e uma faixa no alto avisa que tudo é fictício. Sem  ?simulacao  este arquivo não faz nada.
    Nomes, comunidades e valores são inventados (sorteio com semente fixa: a mesma data gera sempre os mesmos dados). */
@@ -27,7 +27,7 @@
     return !isNaN(d) && d.toISOString().slice(0, 10) === x;
   }; /* ataque de 28/10/2026: 2026-13-01 deixava NaN na tela */
   const dia =
-    /^\d{4}-\d{2}-\d{2}$/.test(pedido) && valida(pedido) && pedido >= '2026-08-01' && pedido <= '2027-07-31' ? pedido : '2027-07-31';
+    /^\d{4}-\d{2}-\d{2}$/.test(pedido) && valida(pedido) && pedido >= '2026-08-01' && pedido <= '2027-07-31' ? pedido : '2027-01-31';
   SQC.SIMULACAO = { dia };
   SQC.CONFIG = Object.assign({}, SQC.CONFIG || {}, { supabaseUrl: '', supabaseAnonKey: '', semServiceWorker: true }); // nunca o banco de verdade
 
@@ -59,7 +59,7 @@
     const item = (x, rot) => (x === dia ? `<span class="sim-at" aria-current="date">${rot}</span>` : `<a href="${ir(x)}">${rot}</a>`);
     d.innerHTML =
       `<b>Simulação com dados fictícios</b><span>Data simulada: ${br(dia)}. Nada aqui vai para o banco do projeto.</span>` +
-      `<span class="sim-ir">Ver em: ${item('2026-10-31', 'out/2026')} · ${item('2027-01-31', 'jan/2027')} · ${item('2027-04-30', 'abr/2027')} · ${item('2027-07-31', 'fim do projeto')} · <a href="${location.pathname}">sair da simulação</a></span>`;
+      `<span class="sim-ir">Ver em: ${item('2026-10-31', 'out/2026')} · ${item('2027-01-31', 'jan/2027')} · ${item('2027-04-30', 'abr/2027')} · ${item('2027-07-30', 'fim do projeto')} · <a href="${location.pathname}">sair da simulação</a></span>`;
     document.body.prepend(d);
     /* 28/10/2026 (telas diversas): a faixa presa no alto cobria o menu ao rolar (dobrável, smart TV). O menu desce a altura da faixa
        enquanto ela está presa; em tela baixa ou estreita a faixa rola junto com a página (CSS) e o menu volta ao topo. */
