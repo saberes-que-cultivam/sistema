@@ -10,7 +10,7 @@ SQC.CONFIG = {
   // WhatsApp de quem atende os relatos e a ajuda para entrar (autorizado pela coordenação em 18/10/2026; fica público no site)
   contato: { tel: '(84) 9 9992-7943', wa: '5584999927943' },
   // avisos no celular (v179): a chave PÚBLICA VAPID (a privada fica só nos segredos da função enviar-push, no Supabase). Vazia: avisos desligados
-  /* quem responde pela proteção de dados no IFRN (LGPD, art. 41): preencha nome e e-mail institucional do(a) encarregado(a) para aparecerem no Aviso de privacidade */
+  /* quem responde pelos dados neste projeto (D-131), com o nome e o e-mail que aparecem no Aviso de privacidade; se o IFRN designar outra pessoa (LGPD, art. 41), troque aqui */
   encarregado: { nome: 'Cleone Lima', email: 'cleone.lima@ifrn.edu.br' },
   vapidPublico: 'BJmF0YUjXAjrqsNbuYN1GCbF8TKA-nUGRsarvx7ueBOL9K8pKuyfdOqhtUnnqprLViBefqT1m6yYvt0JF-NfGkw'
 };
