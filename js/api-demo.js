@@ -890,11 +890,6 @@
                 atualizado_em: g.atualizado_em,
                 ex: g.ex
             }));
-            if (pf === "Acompanhamento") c.unidades = c.unidades.map(u => {
-                const x = Object.assign({}, u);
-                delete x.placa_em;
-                return x;
-            });
             if ([ "Acompanhamento", "Formador", "Equipe" ].includes(pf)) c.anexos = [];
             if (pf === "Equipe") {
                 c.eventos = c.eventos.map(e => {
@@ -1074,7 +1069,10 @@
             }
             r.atualizado_em = (new Date).toISOString();
             if (ant) db[tabela][i] = r; else db[tabela].push(r);
-            if (tabela === "agricultores" && ant && ant.imagem === "Sim" && r.imagem !== "Sim") db.fotos = (db.fotos || []).filter(f => !(f.tabela === "agricultores" && f.registro === r.id));
+            if (tabela === "agricultores" && ant && ant.imagem !== "Não" && r.imagem === "Não") {
+                const saem = new Set(R.fotosDaPessoa(db, r.id).map(f => f.id));
+                db.fotos = (db.fotos || []).filter(f => !saem.has(f.id));
+            }
             persistir();
             if (eu && r.id === eu.id) eu = r;
             return JSON.parse(JSON.stringify(r));
@@ -1112,7 +1110,8 @@
             if (!a) throw falha("Unidade produtiva não encontrada.");
             const nomeAntes = a.nome;
             a.nome = "Titular anonimizado";
-            a.comunidade = null;
+            a.comunidade = a.culturas = null;
+            a.imagem = a.divulga = a.mda_ve = "Não";
             a.lat = a.lng = a.precisao = null;
             db.visitas.filter(v => v.agricultor === id).forEach(v => {
                 v.obs = null;
@@ -1554,7 +1553,12 @@
                 if (limpo.territorio !== l.territorio && limpo.territorio !== "Outro") throw falha(`Este link é do território ${l.territorio}. Se a propriedade fica em outro lugar, marque "Outro" no território.`);
                 ok = true;
                 const ant = o.respostas.find(x => x.id === dados.id);
-                repetido = !!ant && (ant.nome !== limpo.nome || ant.telefone !== String(limpo.telefone).replace(/\D/g, ""));
+                const novo = {
+                    respostas: []
+                };
+                this._dgGravar(novo, "x", Object.assign({}, limpo), "link", l.id);
+                const cara = x => JSON.stringify([ x.nome, x.telefone, x.comunidade, x.territorio, x.municipio, Object.entries(x.respostas || {}).sort() ]);
+                repetido = !!ant && cara(ant) !== cara(novo.respostas[0]);
                 if (this._dgGravar(o, dados.id || SQC.novoId(), limpo, "link", l.id) !== false) l.respostas++;
             });
             if (!ok) throw falha("Este link foi fechado ou venceu. Peça outro à equipe do projeto.");

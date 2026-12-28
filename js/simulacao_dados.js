@@ -457,6 +457,8 @@
             a.termo_em = a.diag;
             a.imagem = i % 7 === 3 ? "Não" : "Sim";
             a.divulga = i % 7 === 3 || i % 7 === 5 ? "Não" : "Sim";
+            a.placa = i % 5 === 4 ? "Não" : "Sim";
+            if (a.placa === "Sim" && a.kitdata) a.placa_em = a.kitdata;
             anexa("agricultores", a.id, `Termo_assinado_${String(a.nome).split(" ")[0]}.pdf`, a.diag);
         });
         db.lotes.forEach(l => {
@@ -467,7 +469,7 @@
             Object.assign(v, perto(b[0], b[1]));
             v.problemas = v.problemas || "Nenhum problema relatado.";
         });
-        db.visitas.filter((v, i) => i % 4 === 0).forEach(v => db.fotos.push({
+        db.visitas.filter((v, i) => i % 4 === 0 && (db.agricultores.find(a => a.id === v.agricultor) || {}).imagem === "Sim").forEach(v => db.fotos.push({
             id: id("f"),
             tabela: "visitas",
             registro: v.id,
