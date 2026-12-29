@@ -482,6 +482,12 @@
         return db;
     }
     const persistir = () => gravar(CHAVE, JSON.stringify(db));
+    if (G.addEventListener) G.addEventListener("storage", ev => {
+        if (ev.key !== CHAVE || !ev.newValue) return;
+        try {
+            db = JSON.parse(ev.newValue);
+        } catch (e) {}
+    });
     const falha = msg => {
         const e = new Error(msg);
         e.code = "P0001";
