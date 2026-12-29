@@ -598,7 +598,7 @@
             })), respostas = [], entra = (k, nome, mulher, territorio, municipio, selecionada, agricultor, espera) => {
                 const dia0 = mais("2026-08-21", entreD(0, 22));
                 if (!ja(dia0)) return;
-                const limpo = responde(nome, mulher, territorio, municipio), quando = hora(dia0, entreD(11, 22)), decidiu = ja("2026-09-14") && (selecionada || !espera), R0 = Object.assign({}, limpo), lk = links.find(l => l.territorio === territorio);
+                const limpo = responde(nome, mulher, territorio, municipio), quando = hora(dia0, entreD(11, 22)), indicada = selecionada && !agricultor && nome.startsWith(previstas[previstas.length - 1].nome), decidiu = ja("2026-09-14") && !indicada && (selecionada || !espera), R0 = Object.assign({}, limpo), lk = links.find(l => l.territorio === territorio);
                 [ "nome", "telefone", "comunidade", "aceite", "aviso_versao", "territorio", "municipio", "municipio_outro" ].forEach(x => delete R0[x]);
                 lk.respostas++;
                 respostas.push({
@@ -612,10 +612,10 @@
                     comunidade: limpo.comunidade || null,
                     respostas: R0,
                     aceite_em: quando,
-                    situacao: decidiu ? selecionada ? "Selecionado" : "Não selecionado" : "Recebido",
-                    indicado_por_nome: null,
-                    indicado_em: null,
-                    motivo_indicacao: null,
+                    situacao: decidiu ? selecionada ? "Selecionado" : "Não selecionado" : indicada && ja("2026-09-14") ? "Indicado" : "Recebido",
+                    indicado_por_nome: indicada && ja("2026-09-14") ? "Auxiliar (demonstração)" : null,
+                    indicado_em: indicada && ja("2026-09-14") ? "2026-09-14T15:00:00.000Z" : null,
+                    motivo_indicacao: indicada && ja("2026-09-14") ? "Já está em transição e tem água na propriedade." : null,
                     decidido_por_nome: decidiu ? "Coordenação (demonstração)" : null,
                     decidido_em: decidiu ? "2026-09-14T15:00:00.000Z" : null,
                     motivo: decidiu ? selecionada ? "Atende aos critérios do plano de trabalho e tem interesse em produzir bioinsumos." : "As 30 vagas do plano de trabalho foram preenchidas neste ciclo." : null,
