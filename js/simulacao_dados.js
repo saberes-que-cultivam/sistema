@@ -4,6 +4,7 @@
     const dia = SQC.SIMULACAO.dia, RD = SQC.SIMULACAO.DataReal || Date;
     SQC.simularPlano = function() {
         SQC.dados.PARCELAS.forEach(p => {
+            p.liquidada = false;
             if (!p.recebida && p.previsao && p.previsao + "-20" <= dia) {
                 p.recebida = true;
                 p.data = p.previsao + "-20";

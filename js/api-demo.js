@@ -1129,6 +1129,10 @@
                 p.comunidade = null;
             });
             db.fotos = (db.fotos || []).filter(f => !(f.tabela === "visitas" && vs.has(f.registro)));
+            const mun = R.municipioChave(a.municipio, a.uf);
+            this._dg(o => {
+                o.respostas = o.respostas.filter(r => r.agricultor !== id && !(alvo && !r.agricultor && R.nrm(r.nome) === R.nrm(nomeAntes) && R.municipioChave(r.municipio, "") === mun));
+            });
             persistir();
             return true;
         },
