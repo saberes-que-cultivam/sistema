@@ -1,4 +1,4 @@
-const VERSAO = "sqc-v469";
+const VERSAO = "sqc-v470";
 
 const V = VERSAO.replace("sqc-v", "");
 
