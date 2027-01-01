@@ -1007,6 +1007,7 @@
                     c.eventos = c.eventos.filter(e => e.convidar || String(e.data || "") <= hj);
                 }
             }
+            if (pf === "Equipe" || pf === "Formador") c.eventos = R.eventosParaEquipe(c.eventos, eu);
             if (pf === "Acompanhamento" || pf === "Equipe") {
                 c.eventos.forEach(e => {
                     e.presentes = nPres[e.id] || 0;
@@ -1215,7 +1216,9 @@
             delete r.arquivo_nome;
             r.atualizado_em = (new Date).toISOString();
             if (tabela === "lotes" && db.lotes.some(l => l.codigo === r.codigo)) r.codigo = R.codigoLote(db, r);
-            const msg = R.validar(db, tabela, r, null);
+            const msg = R.validar(db, tabela, Object.assign({
+                criado_em: r.atualizado_em
+            }, r), null);
             if (msg) throw falha(msg);
             db[tabela].push(r);
             x.pres.forEach(pid => {
@@ -1665,7 +1668,7 @@
                 indicados: n("Indicado"),
                 selecionados: n("Selecionado"),
                 nao_selecionados: n("Não selecionado"),
-                a_apagar: L.filter(x => x.situacao === "Não selecionado" && !x.anonimizado_em).length,
+                a_apagar: L.filter(x => x.situacao !== "Selecionado" && !x.anonimizado_em).length,
                 ultima: L.map(x => x.criado_em).sort().pop() || null
             };
         },
